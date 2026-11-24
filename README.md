@@ -24,7 +24,7 @@ UNO Q'da iki işlemci var ve iş, zamanlama ihtiyacına göre bölündü:
 
 | Taraf | İşlemci | Yaptığı iş |
 |---|---|---|
-| MCU | STM32U585 (Zephyr tabanlı Arduino çekirdeği, 3,3 V) | HX711 okuma, filtre, kararlılık, dara, kalibrasyon, butonlar, buzzer, LED. Ağ ya da Linux çökse de tartı çalışmaya devam eder. |
+| MCU | STM32U585 (Zephyr tabanlı Arduino çekirdeği, 3,3 V) | HX711 okuma, filtre, kararlılık, dara, kalibrasyon, butonlar, buzzer, LED. Ağ ya da Linux çökse de tartı çekirdeği ve TARE butonu çalışır. |
 | Linux | Qualcomm QRB2210 (4× Cortex-A53, Debian) | Kamera, görüntü işleme, kare yakalama, veri toplama, web arayüzü, ileride model çıkarımı. |
 | Bridge | Arduino RouterBridge (RPC) | İki taraf arasındaki tek kanal. |
 
