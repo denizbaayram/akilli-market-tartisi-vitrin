@@ -2,7 +2,7 @@
 
 Kefeye konan meyve ve sebzeyi kamerayla tanıyan, tartan ve fiyatını hesaplayan bir market tartısı. Tek bir **Arduino UNO Q** kartı üzerinde çalışır: ağırlığı kartın mikrodenetleyicisi okur, görüntüyü ve arayüzü aynı karttaki Linux işlemcisi yönetir. Bulut yok; model de cihazın üstünde çalışacak.
 
-> **Durum (Kasım 2026): geliştirme sürüyor.** Tartı çekirdeği, kamera hattı ve web arayüzü yazıldı; kamera hattı kartta çalışıyor. Yapay zekâ modeli Aralık'ta eğitilecek. Proje **Robotistan** yarışmasına ("Yapay Zeka" ve "Endüstriyel Uygulamalar" kategorileri) **30 Aralık 2026**'da teslim edilecek.
+> **Durum (Aralık 2026): geliştirme sürüyor.** Tartı çekirdeği, kamera hattı ve web arayüzü yazıldı; kamera hattı kartta çalışıyor. Yapay zekâ modeli Aralık'ta eğitilecek. Proje **Robotistan** yarışmasına ("Yapay Zeka" ve "Endüstriyel Uygulamalar" kategorileri) **30 Aralık 2026**'da teslim edilecek.
 
 <!-- Görseller img/ klasörüne eklenecek: tezgâh fotoğrafı, web arayüzü ekran görüntüsü -->
 
@@ -68,7 +68,7 @@ Mekanik olarak: 320 × 380 mm taban, ortasında yük hücresi, 280 × 280 mm mat
 
 Kod test-önce yazıldı: önce test, sonra kalmasını görmek, sonra kod. Tartı mantığı Arduino'dan bağımsız bir C++ çekirdeğinde olduğu için testleri kart gerekmeden bilgisayarda koşuyor.
 
-| Test takımı | Sonuç (24 Kasım 2026) |
+| Test takımı | Sonuç (1 Aralık 2026) |
 |---|---|
 | C++: tartı çekirdeği, HX711 sürücüsü, buton debounce, buzzer, LED | 67 / 67 geçti |
 | Python: kamera, görüntü işleme, homografi, kare yakalama, veri toplama, arayüz komutları | 411 / 411 geçti |
@@ -84,7 +84,7 @@ Bilgisayardaki testler kartın yerini tutmaz; ayrıca planlanmış bir donanım 
 
 ## Yol haritası
 
-- **Kasım 2026:** mekanik stand, güç kartları, geometrinin dondurulması.
+- **Sıradaki:** mekanik stand, güç kartları, geometrinin dondurulması.
 - **Aralık 2026:** 18 sınıf meyve ve sebze ile veri toplama; MobileNetV3 ile transfer öğrenme; int8 quantization; LiteRT ile cihaz üstü çıkarım; fiyat akışı.
 - **30 Aralık 2026:** teslim.
 
@@ -94,7 +94,9 @@ C++ (Arduino, Zephyr) · Python · OpenCV · NumPy · V4L2 · systemd · HTML/CS
 
 ## Nasıl çalıştım
 
-Kod yazımında yapay zekâ asistanıyla (Claude Code) eşli çalıştım; tasarım kararları, donanım montajı ve kart üstü testler benim. Projenin kuralı, her kararın gerekçesini ve arkasındaki matematiği anlatabilmem.
+Kod yazımında yapay zekâ asistanı (Claude Code) ile eşli çalışıldı. Tasarım kararları, donanım montajı ve kart üstü testler tarafımdan yürütüldü.
+
+*AI-assisted development: code was written in pairing with Claude Code; design decisions, hardware assembly and on-board testing were done by me.*
 
 ## Kod neden gizli?
 
@@ -104,6 +106,6 @@ Yarışma bitene kadar kaynak kod gizli bir depoda duruyor. Teslimden sonra açm
 
 ## English summary
 
-**Smart Market Scale:** a retail scale that weighs fruit and vegetables, recognizes them with a camera and computes the price, all on a single Arduino UNO Q, with no cloud. The STM32 microcontroller runs the weighing core (my own HX711 driver, median plus adaptive exponential filter, stability detection, tare and calibration); the Linux side handles the camera pipeline (RAW10 processing, ArUco-based homography), data collection and a web UI served over the board's Wi-Fi hotspot. An on-device MobileNetV3 classifier (int8, LiteRT) comes in December 2026. The code is test-first: 67 C++ and 411 Python tests run on a PC without the board. The project is in progress for the Robotistan competition (deadline 30 December 2026); the source stays private until then. I paired with an AI assistant (Claude Code) for writing code; design decisions, hardware assembly and on-board testing are mine.
+**Smart Market Scale:** a retail scale that weighs fruit and vegetables, recognizes them with a camera and computes the price, all on a single Arduino UNO Q, with no cloud. The STM32 microcontroller runs the weighing core (a custom HX711 driver, median plus adaptive exponential filter, stability detection, tare and calibration); the Linux side handles the camera pipeline (RAW10 processing, ArUco-based homography), data collection and a web UI served over the board's Wi-Fi hotspot. An on-device MobileNetV3 classifier (int8, LiteRT) comes in December 2026. The code is test-first: 67 C++ and 411 Python tests run on a PC without the board. The project is in progress for the Robotistan competition (deadline 30 December 2026); the source stays private until then.
 
 GitHub: [@denizbaayram](https://github.com/denizbaayram)
